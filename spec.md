@@ -107,6 +107,7 @@ community chats disallow typing, Instagram drops captions). A missing key or
   "delivery_receipts": true,      // outgoing messages reach status "delivered"
   "typing": true,
   "load_older": true,             // POST /v1/chats/{id}/history can fetch older messages from the network
+  "mark_unread": true,            // POST /v1/chats/{id}/unread can mark a chat unread
   "start_chat": ["address", "phone"]   // what POST /v1/chats accepts
 }
 ```
@@ -270,8 +271,14 @@ All writes need the `write` grant. The account must be `connected` (else 503).
 | `POST /v1/messages/{id}/reactions` | `{"emoji": "👍"}` | `204` |
 | `DELETE /v1/messages/{id}/reactions/{emoji}` | | `204` (removes your reaction) |
 | `POST /v1/chats/{id}/read` | `{"up_to": "<message id>"}` (optional; default latest) | `204` |
+| `POST /v1/chats/{id}/unread` | `{"unread": true}` (`false` clears the mark) | `204`: sets the chat's `marked_unread` (`mark_unread`) |
 | `POST /v1/chats/{id}/typing` | `{"typing": true}` | `204` |
 | `POST /v1/chats/{id}/history` | | `202`: fetch a page of older messages from the network (`load_older`); a `chat` event follows |
+
+Marking unread is a flag on the chat, apart from `unread_count`: it's how a chat
+is kept for later without unreading any messages. Marking the chat read clears
+it. Where the network has the same flag (WhatsApp) the provider keeps the two in
+step, so it shows on your phone too; elsewhere it stays in the provider.
 
 Sending:
 - A send returns as soon as the provider has stored it. Messages come back as

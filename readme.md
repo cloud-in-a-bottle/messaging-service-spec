@@ -87,7 +87,7 @@ without merging any chats.
 - **Permissions are just `read` and `write`, both global.** Per-chat (app-scoped) grants can come later, eg for a bot
   that should see one group.
 - **Plain text only.** Formatting and mentions come later (Signal stores them as ranges, the bridge-core apps as HTML).
-- **No chat-list actions** (pin, archive, mute) yet.
+- **The only chat-list action is marking unread.** Pin, archive and mute can come later.
 - **Logging in and setup stay in each provider's own UI.**
 
 ## Next

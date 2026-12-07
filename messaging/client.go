@@ -282,6 +282,11 @@ func (p *Provider) MarkRead(ctx context.Context, chatID, upTo string) error {
 	return p.sendJSON(ctx, http.MethodPost, "v1/chats/"+url.PathEscape(chatID)+"/read", body, nil)
 }
 
+// MarkUnread marks the chat unread, or clears the mark (capability mark_unread). Marking the chat read clears it too.
+func (p *Provider) MarkUnread(ctx context.Context, chatID string, unread bool) error {
+	return p.sendJSON(ctx, http.MethodPost, "v1/chats/"+url.PathEscape(chatID)+"/unread", map[string]bool{"unread": unread}, nil)
+}
+
 // LoadOlder asks the provider to fetch a page of older messages from the network (capability load_older). A chat
 // event follows when they're stored.
 func (p *Provider) LoadOlder(ctx context.Context, chatID string) error {

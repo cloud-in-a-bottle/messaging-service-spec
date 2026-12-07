@@ -50,6 +50,7 @@ type Capabilities struct {
 	DeliveryReceipts bool                  `json:"delivery_receipts,omitempty"`
 	Typing           bool                  `json:"typing,omitempty"`
 	LoadOlder        bool                  `json:"load_older,omitempty"`
+	MarkUnread       bool                  `json:"mark_unread,omitempty"`
 	StartChat        []string              `json:"start_chat,omitempty"` // "address", "phone"
 }
 
